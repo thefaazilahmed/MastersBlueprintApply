@@ -205,7 +205,13 @@ h1 em{color:var(--gr);font-weight:400}
 .four .btn::before{background:#fff}
 
 /* why */
-.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-us .wrap{max-width:none;padding:0}
+.why-us .head{padding:0 32px}
+.wmarq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wtrack{display:flex;width:max-content;animation:scroll 70s linear infinite}
+.wmarq:hover .wtrack{animation-play-state:paused}
+.wset{display:flex;gap:20px;padding-right:20px}
+.wset .wc{flex:none;width:300px}
 .wc{background:var(--cream);border-radius:26px;padding:32px 28px;transition:transform .6s var(--ease),background .6s var(--ease)}
 .wc:hover{transform:translateY(-4px);background:var(--cream2)}
 .wn{display:block;font-size:13px;letter-spacing:.16em;color:var(--gr);margin-bottom:26px}
@@ -254,7 +260,6 @@ h1 em{color:var(--gr);font-weight:400}
  .track-steps::-webkit-scrollbar{display:none}
  .track-steps::before,.track-steps::after{width:1440px;right:auto}
  .step{scroll-snap-align:start}
- .wgrid{grid-template-columns:1fr 1fr}
  .inc-row{grid-template-columns:1fr}
  .atlas{grid-template-columns:minmax(0,1fr)}
  .atlas-map{padding:0 24px 28px;order:-1}
@@ -304,7 +309,8 @@ h1 em{color:var(--gr);font-weight:400}
  .inc-row{margin-top:48px}
  .incl,.four{padding:28px 22px}
  .incl ul{columns:1}
- .wgrid{grid-template-columns:1fr}
+ .wset .wc{width:260px}
+ .why-us .head{padding:0 20px}
  .qs{grid-template-columns:1fr}
  .qs summary{font-size:18px;padding:18px 2px}
  .final{padding:80px 0}
@@ -314,6 +320,7 @@ h1 em{color:var(--gr);font-weight:400}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js [data-reveal]{opacity:1;transform:none}
+ .wmarq{overflow-x:auto}
 }
 </style></head><body>
 <div class="top"><div class="wrap"><a href="mailto:info@mastersblueprint.in">info@mastersblueprint.in</a><span>Next batch starts 3 January 2027 · 25 seats</span></div></div>
@@ -397,7 +404,7 @@ h1 em{color:var(--gr);font-weight:400}
 
 <section class="why-us sec" id="why"><div class="wrap">
  <div class="head" data-reveal><p class="eyebrow">What we stand for</p><h2>Why students <em>choose us.</em></h2></div>
- <div class="wgrid"><div class="wc" data-reveal><span class="wn">01</span><h3>No university commissions</h3><p>Schools don&#x27;t pay us to send you their way. You pay us, so our advice works only for you.</p></div><div class="wc" data-reveal><span class="wn">02</span><h3>Top European schools only</h3><p>We focus on the schools we know inside out, and the cities you&#x27;ll actually want to live in.</p></div><div class="wc" data-reveal><span class="wn">03</span><h3>Honest, even when it&#x27;s “don&#x27;t”</h3><p>If a school isn&#x27;t right for your profile, we&#x27;ll tell you, and help you find one that is.</p></div><div class="wc" data-reveal><span class="wn">04</span><h3>Only 25 students per batch</h3><p>We say no to more students, so every application gets real time from both of us.</p></div><div class="wc" data-reveal><span class="wn">05</span><h3>We&#x27;ve been in your seat</h3><p>We both applied from India, and got into HEC Paris, ESSEC, ESCP and INSEAD. We know the process from the inside, not from a textbook.</p></div><div class="wc" data-reveal><span class="wn">06</span><h3>Two experts, not one</h3><p>Faazil leads your strategy and school list; Falguni works with you on your CV, essays and interviews. You get both of us, not a junior.</p></div><div class="wc" data-reveal><span class="wn">07</span><h3>Late rounds are not too late</h3><p>Faazil got in through Round 3 and Falguni through Round 4. We know how to make late-round applications count.</p></div><div class="wc" data-reveal><span class="wn">08</span><h3>Scholarships, not just admits</h3><p>Falguni won a merit scholarship at every school she applied to. We help you go after funding, not just a seat.</p></div></div>
+ <div class="wmarq" data-reveal><div class="wtrack"><div class="wset"><div class="wc"><span class="wn">01</span><h3>No university commissions</h3><p>Schools don&#x27;t pay us to send you their way. You pay us, so our advice works only for you.</p></div><div class="wc"><span class="wn">02</span><h3>Top European schools only</h3><p>We focus on the schools we know inside out, and the cities you&#x27;ll actually want to live in.</p></div><div class="wc"><span class="wn">03</span><h3>Honest, even when it&#x27;s “don&#x27;t”</h3><p>If a school isn&#x27;t right for your profile, we&#x27;ll tell you, and help you find one that is.</p></div><div class="wc"><span class="wn">04</span><h3>Only 25 students per batch</h3><p>We say no to more students, so every application gets real time from both of us.</p></div><div class="wc"><span class="wn">05</span><h3>We&#x27;ve been in your seat</h3><p>We both applied from India, and got into HEC Paris, ESSEC, ESCP and INSEAD. We know the process from the inside, not from a textbook.</p></div><div class="wc"><span class="wn">06</span><h3>Two experts, not one</h3><p>Faazil leads your strategy and school list; Falguni works with you on your CV, essays and interviews. You get both of us, not a junior.</p></div><div class="wc"><span class="wn">07</span><h3>Late rounds are not too late</h3><p>Faazil got in through Round 3 and Falguni through Round 4. We know how to make late-round applications count.</p></div><div class="wc"><span class="wn">08</span><h3>Scholarships, not just admits</h3><p>Falguni won a merit scholarship at every school she applied to. We help you go after funding, not just a seat.</p></div></div><div class="wset" aria-hidden="true"><div class="wc"><span class="wn">01</span><h3>No university commissions</h3><p>Schools don&#x27;t pay us to send you their way. You pay us, so our advice works only for you.</p></div><div class="wc"><span class="wn">02</span><h3>Top European schools only</h3><p>We focus on the schools we know inside out, and the cities you&#x27;ll actually want to live in.</p></div><div class="wc"><span class="wn">03</span><h3>Honest, even when it&#x27;s “don&#x27;t”</h3><p>If a school isn&#x27;t right for your profile, we&#x27;ll tell you, and help you find one that is.</p></div><div class="wc"><span class="wn">04</span><h3>Only 25 students per batch</h3><p>We say no to more students, so every application gets real time from both of us.</p></div><div class="wc"><span class="wn">05</span><h3>We&#x27;ve been in your seat</h3><p>We both applied from India, and got into HEC Paris, ESSEC, ESCP and INSEAD. We know the process from the inside, not from a textbook.</p></div><div class="wc"><span class="wn">06</span><h3>Two experts, not one</h3><p>Faazil leads your strategy and school list; Falguni works with you on your CV, essays and interviews. You get both of us, not a junior.</p></div><div class="wc"><span class="wn">07</span><h3>Late rounds are not too late</h3><p>Faazil got in through Round 3 and Falguni through Round 4. We know how to make late-round applications count.</p></div><div class="wc"><span class="wn">08</span><h3>Scholarships, not just admits</h3><p>Falguni won a merit scholarship at every school she applied to. We help you go after funding, not just a seat.</p></div></div></div></div>
 </div></section>
 
 <section class="faq sec" id="faq"><div class="wrap">
