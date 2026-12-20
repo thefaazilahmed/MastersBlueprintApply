@@ -113,6 +113,14 @@ textarea{resize:vertical;min-height:110px;line-height:1.6}
 .success h2{font-family:'Newsreader',serif;font-size:26px;font-weight:400;color:#1E2B22;margin-bottom:12px}
 .success p{font-size:14px;color:#5D6C5B;line-height:1.7}
 
+.paid-note{background:#FFF7DC;border:1px solid #EBDFB5;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.6;color:#1E2B22;margin-bottom:26px}
+.paid-note b{font-weight:600;color:#3F6B4A}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice.err .opt-btn{border-color:#c0392b}
+.opt-btn{font-family:'Newsreader',serif;font-size:14px;padding:10px 20px;border-radius:999px;border:1px solid #E4E2D8;background:#FAFAF7;color:#1E2B22;cursor:pointer;transition:all .2s}
+.opt-btn:hover{border-color:#3F6B4A}
+.opt-btn.on{background:#3F6B4A;border-color:#3F6B4A;color:#fff}
+.paid-no{font-size:14px;line-height:1.6;color:#5D6C5B;background:#FAFAF7;border-radius:12px;padding:16px 18px;margin-top:4px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 #formBody{animation:fadeUp 0.3s ease}
 </style>
@@ -145,7 +153,7 @@ textarea{resize:vertical;min-height:110px;line-height:1.6}
 </div>
 
 <script>
-const STEPS=['Basic Info','Admissions','Academic','Professional','Test Scores'];
+const STEPS=['Basic Info','Admissions','Academic','Professional','Test Scores','Investment'];
 let cur=0;
 
 const S={
@@ -153,12 +161,13 @@ const S={
   countries:[],universities:[],intake:'',targetDegree:'',
   ugUniversity:'',ugDegree:'',graduationStatus:'',ugGPA:'',ugScale:'4.0',
   workYears:'',workSummary:'',
-  gre:'',gmat:'',ielts:'',toefl:''
+  gre:'',gmat:'',ielts:'',toefl:'',
+  paidInterest:'',budget:''
 };
 
 function prog(){
   document.getElementById('stepLabel').textContent=STEPS[cur]||'';
-  document.getElementById('stepCount').textContent=cur<5?`Step ${cur+1} of 5`:'';
+  document.getElementById('stepCount').textContent=cur<6?`Step ${cur+1} of 6`:'';
   document.getElementById('progTrack').innerHTML=STEPS.map((_,i)=>{
     const c=i<cur?'done':i===cur?'active':'';
     return `<div class="progress-seg ${c}"></div>`;
@@ -206,6 +215,7 @@ function render(){
     else if(cur===2)s2(b);
     else if(cur===3)s3(b);
     else if(cur===4)s4(b);
+    else if(cur===5)s5(b);
     else sDone(b);
     if(S.countries)rTags('countries');
     if(S.universities)rTags('universities');
@@ -297,7 +307,27 @@ function s4(b){
     <div class="field"><label>IELTS <span class="opt">(out of 9)</span></label><input type="number" step="0.5" min="0" max="9" placeholder="e.g. 7.5" value="${S.ielts}" oninput="S.ielts=this.value"/></div>
     <div class="field"><label>TOEFL <span class="opt">(out of 120)</span></label><input type="number" min="0" max="120" placeholder="e.g. 108" value="${S.toefl}" oninput="S.toefl=this.value"/></div>
   </div>
-  ${nav(true,true)}`;
+  ${nav()}`;
+}
+
+const BUDGETS=['Under \u20b940,000','\u20b940,000 - \u20b965,000','\u20b965,000 - \u20b990,000','\u20b990,000 - \u20b91,15,000','Above \u20b91,15,000'];
+function pick(v){S.paidInterest=v;if(v!=='Yes')S.budget='';s5(document.getElementById('formBody'));}
+function s5(b){
+  const yes=S.paidInterest==='Yes', no=S.paidInterest==='No';
+  b.innerHTML=`
+  <div class="section-title">One last thing</div>
+  <div class="section-sub">So we can make the most of your free call.</div>
+  <div class="paid-note">Masters Blueprint is a <b>paid, 1-on-1 service</b>. Your first call with us is free; the full programme is a paid engagement.</div>
+  <div class="row full"><div class="field"><label>Are you interested in a paid 1-on-1 service?</label>
+    <div class="choice" id="pi">
+      <button type="button" class="opt-btn ${yes?'on':''}" onclick="pick('Yes')">Yes, I'm interested</button>
+      <button type="button" class="opt-btn ${no?'on':''}" onclick="pick('No')">No</button>
+    </div></div></div>
+  ${no?`<div class="paid-no">Thanks for being upfront. Our 1-on-1 programme is a paid service, so we can only take applications from candidates who are looking to invest in it. For free guidance, Faazil's YouTube channel, Career With Faazil, covers a lot of this.</div>`:''}
+  ${yes?`<div class="row full"><div class="field"><label>What investment are you willing to make?</label>
+    <select id="bud" onchange="S.budget=this.value;this.removeAttribute('class')"><option value="">Select a range...</option>${BUDGETS.map(x=>`<option ${S.budget===x?'selected':''} value="${x}">${x}</option>`).join('')}</select>
+    <div class="hint">Prices exclude GST</div></div></div>`:''}
+  ${no?`<div class="nav"><button class="btn-back" onclick="go(-1)">Back</button><span></span></div>`:nav(true,true)}`;
 }
 
 function sDone(b){
@@ -344,14 +374,16 @@ function go(d){
 }
 
 function submit(){
+  if(S.paidInterest!=='Yes'){var c=document.getElementById('pi');if(c)c.classList.add('err');return;}
+  if(!S.budget){var d=document.getElementById('bud');if(d)d.classList.add('err');return;}
   var SCRIPT_URL="https://script.google.com/macros/s/AKfycbygWh5Tf59jaq6DmKwN51k50cGcTuT6BgZO7eHxg4PSZcm3pGcaZMGcP3KwOX6ErK5lzQ/exec";
   var btn=document.querySelector(".btn-next");
   btn.textContent="Submitting...";
   btn.disabled=true;
   fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(S)})
   .then(function(r){return r.json();})
-  .then(function(){cur=5;render();})
-  .catch(function(){cur=5;render();});
+  .then(function(){cur=6;render();})
+  .catch(function(){cur=6;render();});
 }
 
 render();
