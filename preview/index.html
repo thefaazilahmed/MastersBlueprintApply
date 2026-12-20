@@ -207,9 +207,10 @@ h1 em{color:var(--gr);font-weight:400}
 /* why */
 .why-us .wrap{max-width:none;padding:0}
 .why-us .head{padding:0 32px}
-.wmarq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.wtrack{display:flex;width:max-content;animation:scroll 70s linear infinite}
-.wmarq:hover .wtrack{animation-play-state:paused}
+.wmarq{overflow-x:auto;scrollbar-width:none;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wmarq::-webkit-scrollbar{display:none}
+.wmarq.drag{cursor:grabbing;user-select:none}
+.wtrack{display:flex;width:max-content}
 .wset{display:flex;gap:20px;padding-right:20px}
 .wset .wc{flex:none;width:300px}
 .wc{background:var(--cream);border-radius:26px;padding:32px 28px;transition:transform .6s var(--ease),background .6s var(--ease)}
@@ -320,7 +321,6 @@ h1 em{color:var(--gr);font-weight:400}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js [data-reveal]{opacity:1;transform:none}
- .wmarq{overflow-x:auto}
 }
 </style></head><body>
 <div class="top"><div class="wrap"><a href="mailto:info@mastersblueprint.in">info@mastersblueprint.in</a><span>Next batch starts 3 January 2027 · 25 seats</span></div></div>
@@ -536,6 +536,24 @@ function upd(){pv.disabled=sl.scrollLeft<8;nx.disabled=sl.scrollLeft+sl.clientWi
 pv.addEventListener('click',function(){sl.scrollBy({left:-stepW(),behavior:reduce?'auto':'smooth'});});
 nx.addEventListener('click',function(){sl.scrollBy({left:stepW(),behavior:reduce?'auto':'smooth'});});
 sl.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+
+// reasons row: drifts on its own, scroll or drag it any time
+var wm=d.querySelector('.wmarq');
+if(wm){
+  var set=wm.querySelector('.wset'), hold=0, pos=0, down=false, sx=0, sl0=0;
+  function half(){return set.getBoundingClientRect().width;}
+  function pause(ms){hold=Date.now()+ms;}
+  wm.addEventListener('mouseenter',function(){pause(1e9);});
+  wm.addEventListener('mouseleave',function(){pause(800);});
+  wm.addEventListener('wheel',function(){pause(2500);},{passive:true});
+  wm.addEventListener('touchstart',function(){pause(3000);},{passive:true});
+  wm.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl0=wm.scrollLeft;wm.classList.add('drag');});
+  window.addEventListener('pointermove',function(e){if(!down)return;wm.scrollLeft=sl0-(e.clientX-sx);});
+  window.addEventListener('pointerup',function(){if(down){down=false;wm.classList.remove('drag');}});
+  wm.addEventListener('scroll',function(){var h=half();if(wm.scrollLeft>=h){wm.scrollLeft-=h;pos-=h;}else if(wm.scrollLeft<=0&&!down){wm.scrollLeft+=h;pos+=h;}if(Math.abs(wm.scrollLeft-pos)>2)pos=wm.scrollLeft;},{passive:true});
+  wm.scrollLeft=1;pos=1;
+  if(!reduce){(function tick(){if(Date.now()>hold&&!down&&!d.hidden){pos+=0.45;wm.scrollLeft=pos;}requestAnimationFrame(tick);})();}
+}
 
 // FAQ: one open at a time per column feels calmer
 d.querySelectorAll('.qs details').forEach(function(x){
