@@ -3,55 +3,56 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#f0eeea}
-body{display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;font-family:'Inter',sans-serif}
+html,body{height:100%;background:#FFF7DC}
+body{display:flex;align-items:flex-start;justify-content:center;padding:56px 16px;font-family:'Newsreader',Georgia,serif}
 
 .shell{
   display:grid;
   grid-template-columns:340px 1fr;
-  width:100%;max-width:900px;
-  min-height:600px;
-  border-radius:12px;
+  width:100%;max-width:960px;
+  min-height:640px;
+  border-radius:24px;
   overflow:hidden;
-  box-shadow:0 20px 60px rgba(0,0,0,0.18);
+  box-shadow:0 30px 60px -30px rgba(30,43,34,0.35);
+  border:1px solid #EBDFB5;
 }
 
 .left{
-  background:#7a0a12;
+  background:#3F6B4A;
   padding:48px 36px 36px;
   display:flex;
   flex-direction:column;
 }
 .left-content{flex:1}
 .left h1{
-  font-family:'Cormorant Garamond',serif;
-  font-size:40px;font-weight:500;line-height:1.15;color:#fff;margin-bottom:20px;
+  font-family:'Newsreader',serif;
+  font-size:38px;font-weight:400;line-height:1.12;letter-spacing:-.01em;color:#fff;margin-bottom:20px;
 }
-.left h1 em{font-style:italic;font-weight:400}
-.left-desc{font-size:13px;font-weight:300;line-height:1.8;color:rgba(255,255,255,0.6);margin-bottom:36px}
+.left h1 em{font-style:italic;font-weight:400;color:#F5DD5B}
+.left-desc{font-size:16px;line-height:1.65;color:rgba(255,247,220,0.8);margin-bottom:36px}
 .left-stats{display:flex;flex-direction:column;gap:18px}
 .stat{display:flex;align-items:flex-start;gap:12px}
-.stat-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.3);flex-shrink:0;margin-top:6px}
-.stat-text{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.65}
-.left-bottom{font-size:11px;color:rgba(255,255,255,0.22);letter-spacing:0.5px;padding-top:40px;margin-top:auto}
+.stat-dot{width:7px;height:7px;border-radius:50%;background:#F5DD5B;flex-shrink:0;margin-top:8px}
+.stat-text{font-size:15px;color:rgba(255,247,220,0.85);line-height:1.55}
+.left-bottom{font-size:13px;color:rgba(255,247,220,0.5);letter-spacing:0.5px;padding-top:40px;margin-top:auto}
 
-.right{background:#fff;padding:44px 48px;display:flex;flex-direction:column}
+.right{background:#fff;padding:56px 64px;display:flex;flex-direction:column}
 
 .progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.step-label{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#7a0a12}
-.step-count{font-size:11px;color:#bbb;letter-spacing:0.5px}
-.progress-track{display:flex;gap:5px;margin-bottom:36px}
-.progress-seg{height:2px;flex:1;background:#ece9e4;border-radius:2px;transition:background 0.4s}
-.progress-seg.done{background:#7a0a12}
-.progress-seg.active{background:#7a0a12;opacity:0.4}
+.step-label{font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#3F6B4A}
+.step-count{font-size:11px;color:#8A938A;letter-spacing:0.5px}
+.progress-track{display:flex;gap:5px;margin-bottom:44px}
+.progress-seg{height:3px;flex:1;background:#ECEBE4;border-radius:2px;transition:background 0.4s}
+.progress-seg.done{background:#3F6B4A}
+.progress-seg.active{background:#F5DD5B}
 
-.section-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;color:#1a1a1a;margin-bottom:5px}
-.section-sub{font-size:12px;color:#aaa;font-weight:300;margin-bottom:30px;letter-spacing:0.2px}
+.section-title{font-family:'Newsreader',serif;font-size:24px;font-weight:400;letter-spacing:-.01em;color:#1E2B22;margin-bottom:5px}
+.section-sub{font-size:14px;color:#5D6C5B;margin-bottom:36px;letter-spacing:0.2px}
 
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
 .row.full{grid-template-columns:1fr}
 
 @media(max-width:680px){
@@ -65,49 +66,49 @@ body{display:flex;align-items:flex-start;justify-content:center;padding:32px 16p
   .nav{padding-top:24px}
 }
 
-.field{display:flex;flex-direction:column;gap:5px}
-label{font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#555}
-label .opt{font-weight:400;color:#ccc;text-transform:none;letter-spacing:0;font-size:10px}
+.field{display:flex;flex-direction:column;gap:7px}
+label{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#3F6B4A}
+label .opt{font-weight:400;color:#8A938A;text-transform:none;letter-spacing:0;font-size:11px}
 input,select,textarea{
-  font-family:'Inter',sans-serif;font-size:13px;font-weight:300;
-  padding:9px 12px;border:1px solid #e8e4df;border-radius:4px;
-  background:#fbfaf9;color:#1a1a1a;outline:none;
+  font-family:'Newsreader',serif;font-size:14px;font-weight:400;
+  padding:10px 14px;border:1px solid #E4E2D8;border-radius:10px;
+  background:#FAFAF7;color:#1E2B22;outline:none;
   transition:border-color 0.2s,background 0.2s;width:100%;
 }
-input:focus,select:focus,textarea:focus{border-color:#7a0a12;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#3F6B4A;background:#fff;box-shadow:0 0 0 3px rgba(63,107,74,.12)}
 input.err,select.err{border-color:#c0392b}
 textarea{resize:vertical;min-height:110px;line-height:1.6}
 
 .tags-wrap{
-  min-height:42px;border:1px solid #e8e4df;border-radius:4px;
-  background:#fbfaf9;padding:7px 10px;
+  min-height:46px;border:1px solid #E4E2D8;border-radius:10px;
+  background:#FAFAF7;padding:7px 10px;
   display:flex;flex-wrap:wrap;align-items:center;gap:13px;cursor:text;
   transition:border-color 0.2s;
 }
-.tags-wrap:focus-within{border-color:#7a0a12;background:#fff}
+.tags-wrap:focus-within{border-color:#3F6B4A;background:#fff}
 .tag{
-  background:#7a0a12;color:#fff;border-radius:3px;
-  padding:2px 8px;font-size:11px;
+  background:#3F6B4A;color:#FFF7DC;border-radius:999px;
+  padding:2px 10px;font-size:12px;
   display:inline-flex;align-items:center;gap:6px;
   white-space:nowrap;flex-shrink:0;line-height:1.4;
 }
 .tag button{background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;font-size:12px;padding:0;line-height:1}
 .tag button:hover{color:#fff}
-.tags-wrap input{border:none;padding:2px 4px;font-size:12px;flex:1;min-width:80px;outline:none;background:transparent;font-family:'Inter',sans-serif;font-weight:300}
-.hint{font-size:10px;color:#ccc;margin-top:3px}
+.tags-wrap input{border:none;padding:2px 4px;font-size:14px;flex:1;min-width:80px;outline:none;background:transparent;font-family:'Newsreader',serif;box-shadow:none}
+.hint{font-size:11px;color:#8A938A;margin-top:3px}
 
-.div{height:1px;background:#f2efeb;margin:18px 0}
+.div{height:1px;background:#ECEBE4;margin:18px 0}
 
-.nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:30px}
-.btn-back{background:none;border:1px solid #e4e0db;color:#aaa;font-family:'Inter',sans-serif;font-size:12px;font-weight:400;padding:9px 20px;border-radius:4px;cursor:pointer;transition:all 0.2s}
-.btn-back:hover{border-color:#999;color:#555}
-.btn-next{background:#7a0a12;border:none;color:#fff;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:11px 28px;border-radius:4px;cursor:pointer;transition:background 0.2s}
-.btn-next:hover{background:#5e0810}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:44px}
+.btn-back{background:none;border:1px solid #E4E2D8;color:#5D6C5B;font-family:'Newsreader',serif;font-size:14px;font-weight:400;padding:9px 22px;border-radius:999px;cursor:pointer;transition:all 0.2s}
+.btn-back:hover{border-color:#3F6B4A;color:#3F6B4A}
+.btn-next{background:#3F6B4A;border:none;color:#fff;font-family:'Newsreader',serif;font-size:14px;font-weight:500;letter-spacing:0;padding:11px 28px;border-radius:999px;cursor:pointer;transition:background 0.2s}
+.btn-next:hover{background:#355B3F}
 
 .success{text-align:center;padding:40px 0 10px}
-.success .ico{width:52px;height:52px;border:1.5px solid #7a0a12;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:20px;color:#7a0a12}
-.success h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;color:#1a1a1a;margin-bottom:12px}
-.success p{font-size:13px;color:#999;line-height:1.8;font-weight:300}
+.success .ico{width:56px;height:56px;background:#F5DD5B;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:24px;color:#1E2B22}
+.success h2{font-family:'Newsreader',serif;font-size:26px;font-weight:400;color:#1E2B22;margin-bottom:12px}
+.success p{font-size:14px;color:#5D6C5B;line-height:1.7}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 #formBody{animation:fadeUp 0.3s ease}
@@ -118,12 +119,12 @@ textarea{resize:vertical;min-height:110px;line-height:1.6}
 
   <div class="left">
     <div class="left-content">
-      <h1>Your path to the <em>world's best</em> programs.</h1>
-      <p class="left-desc">We work exclusively with candidates targeting top-ranked MIM and MBA programs globally. Complete this questionnaire so we can evaluate your profile.</p>
+      <h1>Book your seat at <em>Europe's top</em> business schools.</h1>
+      <p class="left-desc">Tell us about your profile. We read every application ourselves, and it takes about five minutes.</p>
       <div class="left-stats">
-        <div class="stat"><div class="stat-dot"></div><div class="stat-text">Selective intake - fewer than 30 candidates accepted per cycle</div></div>
+        <div class="stat"><div class="stat-dot"></div><div class="stat-text">25 seats per batch. Next batch starts 3 January 2027</div></div>
         <div class="stat"><div class="stat-dot"></div><div class="stat-text">Target schools: HEC Paris, LBS, INSEAD, Bocconi, IE, ESSEC and more</div></div>
-        <div class="stat"><div class="stat-dot"></div><div class="stat-text">We respond within 3-5 business days if your profile is a fit</div></div>
+        <div class="stat"><div class="stat-dot"></div><div class="stat-text">We reply within 2-3 working days if your profile is a fit</div></div>
       </div>
     </div>
     <div class="left-bottom">© 2026 Masters Blueprint</div>
@@ -302,11 +303,11 @@ function sDone(b){
   document.getElementById('stepCount').textContent='';
   b.innerHTML=`
   <div class="success">
-    <div class="ico">+</div>
+    <div class="ico">&#10003;</div>
     <h2>Application Received</h2>
     <p>Thank you for applying to Masters Blueprint.<br/>
-    We review every application personally and will reach out<br/>within 3-5 business days if your profile is a fit.<br/><br/>
-    <span style="font-size:12px;color:#ccc">Only a small number of candidates are accepted each intake.</span></p>
+    We review every application personally and will reach out<br/>within 2-3 working days if your profile is a fit.<br/><br/>
+    <span style="font-size:14px;color:#8A938A">Only a small number of candidates are accepted each intake.</span></p>
   </div>`;
 }
 
