@@ -338,6 +338,27 @@ nav,.btn,.hbtn,.chip,.li{font-weight:500}
 .tq blockquote{font-size:18px;line-height:1.6}
 .qs summary{font-weight:500;font-size:18px}
 @media (max-width:760px){.corner{font-size:25px}.why{font-size:26px}.nums b{font-size:40px}.person h3{font-size:32px}}
+
+/* scroll-driven process (desktop only, added by JS) */
+.hint{display:none}
+.scrolly .pin{height:calc(100vh + 1100px);position:relative}
+.scrolly .stick{position:sticky;top:68px;min-height:calc(100vh - 68px);display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.scrolly .head{margin-bottom:28px}
+.scrolly .clear{margin:0 auto 48px}
+.scrolly .track-steps::after{transition:none;transform:scaleX(var(--p,0))}
+.scrolly .step [data-reveal],.scrolly .step{opacity:1;transform:none}
+.scrolly .step p{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.scrolly .step h3,.scrolly .step .when{opacity:.38;transition:opacity .5s var(--ease)}
+.scrolly .step.done h3,.scrolly .step.done .when{opacity:.75}
+.scrolly .step.on h3,.scrolly .step.on .when{opacity:1}
+.scrolly .step.on p{opacity:1;transform:none}
+.scrolly .num{transition:background .5s var(--ease),color .5s var(--ease),border-color .5s,transform .5s var(--ease)}
+.scrolly .step.done .num{border-color:var(--gr);color:var(--gr)}
+.scrolly .step.on .num{background:var(--gr);border-color:var(--gr);color:#fff;transform:scale(1.08)}
+.scrolly .step:last-child .num{background:#fff;border-color:var(--rule);color:var(--tgr)}
+.scrolly .step:last-child.on .num{background:var(--gr);border-color:var(--gr);color:#fff}
+.scrolly .hint{display:block;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:40px 0 0;transition:opacity .4s}
+.scrolly .hint.gone{opacity:0}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js [data-reveal]{opacity:1;transform:none}
@@ -406,11 +427,14 @@ nav,.btn,.hbtn,.chip,.li{font-weight:500}
 
 
 <section class="process sec" id="process"><div class="wrap">
+ <div class="pin" id="pin"><div class="stick">
  <div class="head" data-reveal><p class="eyebrow">Process</p><h2>Your application, <em>step by step.</em></h2>
   <p class="lead">We work on every piece of your application with you, from first call to submit.</p></div>
  <div class="clear" data-reveal><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   <p><b>Fully transparent.</b> You see every edit and always know where your application stands.</p></div>
  <ol class="track-steps" id="steps"><li class="step" data-reveal><span class="num">01</span><span class="when">Start</span><h3>Free call</h3><p>We look at your profile together and tell you honestly where you stand.</p></li><li class="step" data-reveal><span class="num">02</span><span class="when">Strategy</span><h3>Goal, city and school</h3><p>We start from your long-term goal and work back to the right city and up to four schools.</p></li><li class="step" data-reveal><span class="num">03</span><span class="when">Documents</span><h3>CV and LORs</h3><p>Your CV, rewritten for business schools. Talking points so your recommenders back your story.</p></li><li class="step" data-reveal><span class="num">04</span><span class="when">Writing</span><h3>Essays</h3><p>You bring the rough ideas. We shape them into your strongest essays, with unlimited edits.</p></li><li class="step" data-reveal><span class="num">05</span><span class="when">Final touches</span><h3>Scholarships and final check</h3><p>Scholarship applications, then a line-by-line review before anything is submitted.</p></li><li class="step" data-reveal><span class="num">06</span><span class="when">Interviews</span><h3>Interview prep</h3><p>Mock interviews for every invite you get, until the decision comes in.</p></li><li class="step" data-reveal><span class="num">07</span><span class="when">The result</span><h3>Your admit</h3><p>We help you compare your offers and choose the school that is right for you.</p></li></ol>
+ <p class="hint" aria-hidden="true">Scroll to walk through each step</p>
+ </div></div>
  <div class="inc-row">
   <div class="incl" data-reveal><h3>Everything <em>included.</em></h3><ul><li>1-on-1 with both of us, alumni of HEC Paris and ESSEC</li><li>School and city strategy, up to four schools</li><li>CV rewritten for business schools</li><li>Talking points for your recommenders</li><li>Essays with unlimited edits</li><li>Scholarship applications</li><li>Line-by-line final review</li><li>Mock interviews for every invite</li><li>30-day GMAT guide</li><li>Deadline tracker</li><li>WhatsApp access throughout</li></ul></div>
   <div class="four" data-reveal><p class="eyebrow">Why four schools at most?</p><p class="big">Beyond four, you are paying for volume, not value.</p><p class="it">Four sharp applications beat eight rushed ones.</p><a class="btn " href="https://apply.mastersblueprint.in" target="_blank" rel="noopener"><span>Apply to work with us</span><svg class="ar" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -519,6 +543,25 @@ if(st&&'IntersectionObserver' in window){
   var sio=new IntersectionObserver(function(es){if(es[0].isIntersecting){st.classList.add('go');sio.disconnect();}},{threshold:.3});
   sio.observe(st);
 }else if(st){st.classList.add('go');}
+
+// process: on wide screens, steps light up one by one as you scroll
+var pin=d.getElementById('pin'), sec=d.getElementById('process');
+if(pin&&!reduce&&window.matchMedia){
+  var mq=matchMedia('(min-width:1001px) and (min-height:620px)'), steps=[].slice.call(pin.querySelectorAll('.step')), hint=pin.querySelector('.hint');
+  function upd(){
+    if(!sec.classList.contains('scrolly'))return;
+    var r=pin.getBoundingClientRect(), span=pin.offsetHeight-window.innerHeight;
+    var p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)));
+    var a=Math.min(steps.length-1,Math.floor(p*steps.length*0.999));
+    st.style.setProperty('--p',(a/(steps.length-1)).toFixed(3));
+    steps.forEach(function(s,i){s.classList.toggle('on',i===a);s.classList.toggle('done',i<a);});
+    if(hint)hint.classList.toggle('gone',p>0.05);
+  }
+  function mode(){sec.classList.toggle('scrolly',mq.matches);if(!mq.matches){steps.forEach(function(s){s.classList.remove('on','done');});}upd();}
+  if(mq.addEventListener)mq.addEventListener('change',mode);
+  window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  mode();
+}
 
 // atlas
 var PANELS={"fr": {"name": "France", "schools": [["Paris", "HEC Paris"], ["Paris", "ESSEC"], ["Paris", "ESCP"], ["Fontainebleau", "INSEAD"], ["Lille", "EDHEC"], ["Lille", "SKEMA"]]}, "uk": {"name": "United Kingdom", "schools": [["London", "London Business School"], ["London", "LSE"], ["London", "Imperial College"]]}, "es": {"name": "Spain", "schools": [["Madrid", "IE Business School"], ["Barcelona", "ESADE"]]}, "it": {"name": "Italy", "schools": [["Milan", "Bocconi"]]}, "de": {"name": "Germany", "schools": [["Frankfurt", "Frankfurt School"], ["Mannheim", "Mannheim Business School"], ["Vallendar", "WHU"]]}, "nl": {"name": "Netherlands", "schools": [["Rotterdam", "RSM Erasmus"]]}, "ch": {"name": "Switzerland", "schools": [["St. Gallen", "University of St. Gallen"]]}, "at": {"name": "Austria", "schools": [["Vienna", "WU Vienna"]]}, "ie": {"name": "Ireland", "schools": [["Dublin", "Trinity College Dublin"]]}, "sg": {"name": "Singapore", "schools": [["Singapore", "NUS"], ["Singapore", "NTU"], ["Singapore", "SMU"]], "note": "Beyond Europe"}};
