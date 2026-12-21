@@ -211,7 +211,7 @@ h1 em{color:var(--gr);font-weight:400}
 .wmarq::-webkit-scrollbar{display:none}
 .wmarq.drag{cursor:grabbing;user-select:none}
 .wtrack{display:flex;width:max-content}
-.wset{display:flex;gap:20px;padding-right:20px}
+.wset{display:flex;gap:20px;padding:0 max(32px,7vw)}
 .wset .wc{flex:none;width:300px}
 .wc{background:var(--cream);border-radius:26px;padding:32px 28px;transition:transform .6s var(--ease),background .6s var(--ease)}
 .wc:hover{transform:translateY(-4px);background:var(--cream2)}
@@ -404,7 +404,7 @@ h1 em{color:var(--gr);font-weight:400}
 
 <section class="why-us sec" id="why"><div class="wrap">
  <div class="head" data-reveal><p class="eyebrow">What we stand for</p><h2>Why students <em>choose us.</em></h2></div>
- <div class="wmarq" data-reveal><div class="wtrack"><div class="wset"><div class="wc"><span class="wn">01</span><h3>No university commissions</h3><p>Schools don&#x27;t pay us to send you their way. You pay us, so our advice works only for you.</p></div><div class="wc"><span class="wn">02</span><h3>Top European schools only</h3><p>We focus on the schools we know inside out, and the cities you&#x27;ll actually want to live in.</p></div><div class="wc"><span class="wn">03</span><h3>Honest, even when it&#x27;s “don&#x27;t”</h3><p>If a school isn&#x27;t right for your profile, we&#x27;ll tell you, and help you find one that is.</p></div><div class="wc"><span class="wn">04</span><h3>Only 25 students per batch</h3><p>We say no to more students, so every application gets real time from both of us.</p></div><div class="wc"><span class="wn">05</span><h3>We&#x27;ve been in your seat</h3><p>We both applied from India, and got into HEC Paris, ESSEC, ESCP and INSEAD. We know the process from the inside, not from a textbook.</p></div><div class="wc"><span class="wn">06</span><h3>Two experts, not one</h3><p>Faazil leads your strategy and school list; Falguni works with you on your CV, essays and interviews. You get both of us, not a junior.</p></div><div class="wc"><span class="wn">07</span><h3>Late rounds are not too late</h3><p>Faazil got in through Round 3 and Falguni through Round 4. We know how to make late-round applications count.</p></div><div class="wc"><span class="wn">08</span><h3>Scholarships, not just admits</h3><p>Falguni won a merit scholarship at every school she applied to. We help you go after funding, not just a seat.</p></div></div><div class="wset" aria-hidden="true"><div class="wc"><span class="wn">01</span><h3>No university commissions</h3><p>Schools don&#x27;t pay us to send you their way. You pay us, so our advice works only for you.</p></div><div class="wc"><span class="wn">02</span><h3>Top European schools only</h3><p>We focus on the schools we know inside out, and the cities you&#x27;ll actually want to live in.</p></div><div class="wc"><span class="wn">03</span><h3>Honest, even when it&#x27;s “don&#x27;t”</h3><p>If a school isn&#x27;t right for your profile, we&#x27;ll tell you, and help you find one that is.</p></div><div class="wc"><span class="wn">04</span><h3>Only 25 students per batch</h3><p>We say no to more students, so every application gets real time from both of us.</p></div><div class="wc"><span class="wn">05</span><h3>We&#x27;ve been in your seat</h3><p>We both applied from India, and got into HEC Paris, ESSEC, ESCP and INSEAD. We know the process from the inside, not from a textbook.</p></div><div class="wc"><span class="wn">06</span><h3>Two experts, not one</h3><p>Faazil leads your strategy and school list; Falguni works with you on your CV, essays and interviews. You get both of us, not a junior.</p></div><div class="wc"><span class="wn">07</span><h3>Late rounds are not too late</h3><p>Faazil got in through Round 3 and Falguni through Round 4. We know how to make late-round applications count.</p></div><div class="wc"><span class="wn">08</span><h3>Scholarships, not just admits</h3><p>Falguni won a merit scholarship at every school she applied to. We help you go after funding, not just a seat.</p></div></div></div></div>
+ <div class="wmarq" data-reveal><div class="wtrack"><div class="wset"><div class="wc"><span class="wn">01</span><h3>No university commissions</h3><p>Schools don&#x27;t pay us to send you their way. You pay us, so our advice works only for you.</p></div><div class="wc"><span class="wn">02</span><h3>Top European schools only</h3><p>We focus on the schools we know inside out, and the cities you&#x27;ll actually want to live in.</p></div><div class="wc"><span class="wn">03</span><h3>Honest, even when it&#x27;s “don&#x27;t”</h3><p>If a school isn&#x27;t right for your profile, we&#x27;ll tell you, and help you find one that is.</p></div><div class="wc"><span class="wn">04</span><h3>Only 25 students per batch</h3><p>We say no to more students, so every application gets real time from both of us.</p></div><div class="wc"><span class="wn">05</span><h3>We&#x27;ve been in your seat</h3><p>We both applied from India, and got into HEC Paris, ESSEC, ESCP and INSEAD. We know the process from the inside, not from a textbook.</p></div><div class="wc"><span class="wn">06</span><h3>Two experts, not one</h3><p>Faazil leads your strategy and school list; Falguni works with you on your CV, essays and interviews. You get both of us, not a junior.</p></div><div class="wc"><span class="wn">07</span><h3>Late rounds are not too late</h3><p>Faazil got in through Round 3 and Falguni through Round 4. We know how to make late-round applications count.</p></div><div class="wc"><span class="wn">08</span><h3>Scholarships, not just admits</h3><p>Falguni won a merit scholarship at every school she applied to. We help you go after funding, not just a seat.</p></div></div></div></div>
 </div></section>
 
 <section class="faq sec" id="faq"><div class="wrap">
@@ -537,11 +537,10 @@ pv.addEventListener('click',function(){sl.scrollBy({left:-stepW(),behavior:reduc
 nx.addEventListener('click',function(){sl.scrollBy({left:stepW(),behavior:reduce?'auto':'smooth'});});
 sl.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 
-// reasons row: drifts on its own, scroll or drag it any time
+// reasons row: drifts once from 01 to 08 and stops; scroll or drag it any time
 var wm=d.querySelector('.wmarq');
 if(wm){
-  var set=wm.querySelector('.wset'), hold=0, pos=0, down=false, sx=0, sl0=0;
-  function half(){return set.getBoundingClientRect().width;}
+  var hold=0, pos=0, down=false, sx=0, sl0=0;
   function pause(ms){hold=Date.now()+ms;}
   wm.addEventListener('mouseenter',function(){pause(1e9);});
   wm.addEventListener('mouseleave',function(){pause(800);});
@@ -550,9 +549,10 @@ if(wm){
   wm.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl0=wm.scrollLeft;wm.classList.add('drag');});
   window.addEventListener('pointermove',function(e){if(!down)return;wm.scrollLeft=sl0-(e.clientX-sx);});
   window.addEventListener('pointerup',function(){if(down){down=false;wm.classList.remove('drag');}});
-  wm.addEventListener('scroll',function(){var h=half();if(wm.scrollLeft>=h){wm.scrollLeft-=h;pos-=h;}else if(wm.scrollLeft<=0&&!down){wm.scrollLeft+=h;pos+=h;}if(Math.abs(wm.scrollLeft-pos)>2)pos=wm.scrollLeft;},{passive:true});
-  wm.scrollLeft=1;pos=1;
-  if(!reduce){(function tick(){if(Date.now()>hold&&!down&&!d.hidden){pos+=0.45;wm.scrollLeft=pos;}requestAnimationFrame(tick);})();}
+  wm.addEventListener('scroll',function(){if(Math.abs(wm.scrollLeft-pos)>2)pos=wm.scrollLeft;},{passive:true});
+  var seen=false;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting)seen=true;},{threshold:.4}).observe(wm);}else{seen=true;}
+  if(!reduce){(function tick(){var max=wm.scrollWidth-wm.clientWidth;if(seen&&Date.now()>hold&&!down&&!d.hidden&&pos<max){pos=Math.min(max,pos+0.6);wm.scrollLeft=pos;}requestAnimationFrame(tick);})();}
 }
 
 // FAQ: one open at a time per column feels calmer
