@@ -1,7 +1,24 @@
 {
   "redirects": [
-    { "source": "/preview", "destination": "https://www.themastersclub.co/", "permanent": false },
-    { "source": "/preview/:path*", "destination": "https://www.themastersclub.co/", "permanent": false },
-    { "source": "/:path*", "destination": "https://www.themastersclub.co/apply", "permanent": false }
+    {
+      "source": "/",
+      "destination": "https://www.themastersclub.co/apply",
+      "permanent": false
+    },
+    {
+      "source": "/preview",
+      "destination": "https://www.themastersclub.co/",
+      "permanent": false
+    },
+    {
+      "source": "/preview/:path*",
+      "destination": "https://www.themastersclub.co/",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://www.themastersclub.co/apply",
+      "permanent": false
+    }
   ]
 }
